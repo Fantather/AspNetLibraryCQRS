@@ -1,0 +1,52 @@
+﻿@model IEnumerable<AspNetLibraryCQRS.Application.Queries.GetBooks.BookDto>
+
+<h2>Список книг</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div style="color: red; margin-bottom: 15px;">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<form method="get" asp-action="Index">
+    <p>
+        Фильтр по автору: <input type="text" name="authorFilter" value="@Context.Request.Query["authorFilter"]" />
+        <input type="submit" value="Искать" />
+        <a asp-action="Index">Сбросить</a>
+    </p>
+</form>
+
+<p>
+    <a asp-action="Create">Добавить новую книгу</a>
+</p>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Год издания</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Author</td>
+                <td>@item.PublishYear</td>
+                <td>@(item.IsLocked ? "Редактируется" : "Доступна")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ExternalId">Редактировать</a> |
+                    <form asp-action="Delete" asp-route-id="@item.ExternalId" method="post" style="display:inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

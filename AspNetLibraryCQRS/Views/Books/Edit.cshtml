@@ -1,0 +1,34 @@
+﻿@model AspNetLibraryCQRS.Application.Commands.UpdateBook.UpdateBookCommand
+
+<h2>Редактирование книги</h2>
+
+<div asp-validation-summary="ModelOnly" style="color:red"></div>
+
+<form asp-action="Edit" asp-route-id="@Model?.ExternalId" method="post">
+    @Html.AntiForgeryToken()
+    
+    <input type="hidden" asp-for="ExternalId" />
+    
+    <div>
+        <label>Название:</label><br />
+        <input asp-for="Title" />
+        <span asp-validation-for="Title" style="color:red"></span>
+    </div>
+    
+    <div>
+        <label>Автор:</label><br />
+        <input asp-for="Author" />
+        <span asp-validation-for="Author" style="color:red"></span>
+    </div>
+    
+    <div>
+        <label>Год издания:</label><br />
+        <input asp-for="PublishYear" type="number" />
+        <span asp-validation-for="PublishYear" style="color:red"></span>
+    </div>
+    
+    <button type="submit">Обновить</button>
+</form>
+
+<br />
+<a asp-action="Index">Отмена и возврат к списку</a>

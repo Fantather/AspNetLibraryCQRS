@@ -1,0 +1,30 @@
+﻿@model AspNetLibraryCQRS.Application.Commands.CreateBook.CreateBookCommand
+
+<h2>Добавить книгу</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    
+    <div>
+        <label>Название:</label><br />
+        <input asp-for="Title" />
+        <span asp-validation-for="Title" style="color:red"></span>
+    </div>
+    
+    <div>
+        <label>Автор:</label><br />
+        <input asp-for="Author" />
+        <span asp-validation-for="Author" style="color:red"></span>
+    </div>
+    
+    <div>
+        <label>Год издания:</label><br />
+        <input asp-for="PublishYear" type="number" />
+        <span asp-validation-for="PublishYear" style="color:red"></span>
+    </div>
+    
+    <button type="submit">Сохранить</button>
+</form>
+
+<br />
+<a asp-action="Index">Вернуться к списку</a>

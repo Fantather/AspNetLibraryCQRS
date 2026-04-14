@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AspNetLibraryCQRS.Application/AspNetLibraryCQRS.Application.csproj" Id="5840c49c-5d52-4c30-9500-3bf16a993f28" />
+  <Project Path="AspNetLibraryCQRS.Domain/AspNetLibraryCQRS.Domain.csproj" Id="b4fc2482-5d83-4145-be4b-58e2384f3dbd" />
+  <Project Path="AspNetLibraryCQRS.Infrastructure/AspNetLibraryCQRS.Infrastructure.csproj" Id="e291fb25-e490-47cd-a1b4-8aff58c19bf3" />
+  <Project Path="AspNetLibraryCQRS.Web/AspNetLibraryCQRS.Web.csproj" Id="725bd4fe-a6fa-438f-82cd-84b3aa9494bd" />
+</Solution>
